@@ -2,17 +2,21 @@
 import { FC, SubmitEvent, useCallback, useState } from 'react'
 import { useSpring, animated } from '@react-spring/web'
 import styled from 'styled-components'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Button } from './button'
 import { TextInput } from './text-input'
 import { Typography } from './typography'
 
+export type QuizAnswer = { questionKey: string; answer: 'yes' | 'no' }
+
 type Props = {
   selectedService: string
+  answers: QuizAnswer[]
 }
 
-export const QuizForm: FC<Props> = ({ selectedService }) => {
+export const QuizForm: FC<Props> = ({ selectedService, answers }) => {
   const t = useTranslations('quiz.form')
+  const locale = useLocale()
   const [state, setState] = useState<'progress' | 'success' | 'error'>()
 
   // Slide in from below on mount
@@ -27,15 +31,26 @@ export const QuizForm: FC<Props> = ({ selectedService }) => {
       setState('progress')
       event.preventDefault()
       const formData = new FormData(event.target as HTMLFormElement)
-      await fetch('/__forms.html', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData as any).toString(),
-      })
-        .then(() => setState('success'))
-        .catch(() => setState('error'))
+      try {
+        const res = await fetch('/api/quiz', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            service: selectedService,
+            answers,
+            locale,
+            name: formData.get('name'),
+            email: formData.get('email'),
+            company: formData.get('company'),
+            comments: formData.get('comments'),
+          }),
+        })
+        setState(res.ok ? 'success' : 'error')
+      } catch {
+        setState('error')
+      }
     },
-    [],
+    [selectedService, answers, locale],
   )
 
   return (
@@ -47,8 +62,6 @@ export const QuizForm: FC<Props> = ({ selectedService }) => {
         {t('subtitle')}
       </Typography>
       <Form name="Quiz Form" onSubmit={handleSubmit}>
-        <input type="hidden" name="form-name" value="Quiz Form" />
-        <input type="hidden" name="service" value={selectedService} />
         <TextInput label={t('nameLabel')} name="name" color="blue" required />
         <TextInput
           label={t('emailLabel')}

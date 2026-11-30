@@ -2,6 +2,7 @@
 import { FC, useCallback, useState } from 'react'
 import { quizzes, QuizDefinition } from '@/lib/quiz-data'
 import { useTranslations } from 'next-intl'
+import type { QuizAnswer } from './quiz-form'
 import { QuizCard } from './quiz-card'
 import { QuizServiceSelector } from './quiz-service-selector'
 import { QuizForm } from './quiz-form'
@@ -17,11 +18,13 @@ export const Quiz: FC = () => {
     null,
   )
   const [questionDepth, setQuestionDepth] = useState(0)
+  const [answers, setAnswers] = useState<QuizAnswer[]>([])
 
   const handleSelectService = useCallback((quiz: QuizDefinition) => {
     setSelectedQuiz(quiz)
     setCurrentQuestionId(quiz.startQuestion)
     setQuestionDepth(1)
+    setAnswers([])
     setPhase('quiz')
   }, [])
 
@@ -30,6 +33,10 @@ export const Quiz: FC = () => {
       if (!selectedQuiz || !currentQuestionId) return
       const currentQuestion = selectedQuiz.questions[currentQuestionId]
       const nextId = currentQuestion[answer]
+      setAnswers(prev => [
+        ...prev,
+        { questionKey: currentQuestion.questionKey, answer },
+      ])
 
       if (nextId === null) {
         setPhase('complete')
@@ -48,7 +55,7 @@ export const Quiz: FC = () => {
   }
 
   if (phase === 'complete' && selectedQuiz) {
-    return <QuizForm selectedService={selectedQuiz.id} />
+    return <QuizForm selectedService={selectedQuiz.id} answers={answers} />
   }
 
   if (phase === 'quiz' && selectedQuiz && currentQuestionId) {

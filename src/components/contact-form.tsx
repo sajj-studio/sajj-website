@@ -121,15 +121,15 @@ const Form = styled.form`
 const FormSection = styled.fieldset`
   ${({ theme }) => css`
     ${theme.media.desktop} {
-      :nth-child(1) {
+      &:nth-child(1) {
         grid-column-start: 1;
         grid-column-end: 2;
       }
-      :nth-child(2) {
+      &:nth-child(2) {
         grid-column-start: 2;
         grid-column-end: 3;
       }
-      :nth-child(3) {
+      &:nth-child(3) {
         grid-column-start: 1;
         grid-column-end: 3;
       }

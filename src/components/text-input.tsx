@@ -56,15 +56,15 @@ const Input = styled.input<InputProps>`
     width: 100%;
     box-sizing: border-box;
 
-    ::placeholder {
+    &::placeholder {
       color: white;
     }
 
-    :focus {
+    &:focus {
       outline: none;
     }
 
-    :not(:placeholder-shown) + ${Label} {
+    &:not(:placeholder-shown) + ${Label} {
       transform: scale(0.7, 0.7) translate(-1rem, -3rem);
     }
   `}

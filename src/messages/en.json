@@ -6,18 +6,18 @@
   "home": {
     "hello": "Hello!",
     "letUsKnow": "Let us know what we can do for you!",
-    "completeTheForm": "Answer the quiz",
+    "completeTheForm": "Take the quiz",
     "aboutUs": "About Us",
     "whatWeDo": "What we do",
     "branding": "Logo & Branding",
     "branding_desc": "Creating a strategy adapted to you",
     "design": "Web design",
-    "design_desc": "Building a website to suit your need",
+    "design_desc": "Building a website to suit your needs",
     "socialMedia": "Social media",
     "socialMedia_desc": "Helping you to grow your traffic",
-    "jumbotronTitle": "Welcome to the best digital creative studio in the world",
-    "jumbotronText": "Based on no real scientific studies, but we have high hopes.",
-    "aboutUsText": "We are a humble, yet very ambitious digital creative studio based in Montreal. Why do we do this? Simple: there are too many studios and freelancers out there that take your money and don't do a good job (trust us, we've seen things...). We want to fix that! We can guarantee that you will not find tenacity like ours in any other studio."
+    "jumbotronTitle": "We make boring software for exciting people",
+    "jumbotronText": "Want to find out what that means? Contact us to schedule a chat!",
+    "aboutUsText": "We are a small creative and technical team based in Montreal, Canada. We do this work because we love it, but more so because we want our clients and their clients to have the smoothest experience. After all, your business is only as good as your product. (And our business is only as good as yours!)"
   },
   "contact": {
     "contact": "Contact Us",
@@ -98,7 +98,7 @@
     }
   },
   "seo": {
-    "description": "The best digital creative studio in the world!",
+    "description": "Boring software for exciting people",
     "keywords": "web studio, creative, website"
   }
 }

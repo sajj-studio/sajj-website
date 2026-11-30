@@ -15,9 +15,9 @@
     "design_desc": "Créer un site Web adapté à vos besoins",
     "socialMedia": "Des réseaux sociaux",
     "socialMedia_desc": "Vous aider à développer votre trafic",
-    "jumbotronTitle": "Bienvenue dans le meilleur studio de création numérique au monde",
-    "jumbotronText": "Basé sur aucune étude scientifique réelle, mais nous avons de grands espoirs.",
-    "aboutUsText": "On est un petit studio, mais super ambitieux, basé à Montréal. Pourquoi est-ce qu'on a décide de faire ça? C'est assez simple: il y a beaucoup trop de studios et travailleurs indépendants qui prennent votre argent et qui font un travail vraiment mauvais (faites-nous confiance, on en a vu des affaires...). On veut arranger ça! Une garanti qu'on donne est que vous n'allez pas trouvé un autre studio avec une ténacité comme la notre!"
+    "jumbotronTitle": "On fait des logiciels ennuyants pour des gens passionnants",
+    "jumbotronText": "Vous voulez savoir ce que ça veut dire? Contactez-nous pour planifier une discussion!",
+    "aboutUsText": "Nous sommes une petite équipe créative et technique basée à Montréal. Nous faisons ce travail parce que nous aimons ça, mais par dessus tout, c'est parce que nous voulons que nos clients (et les clients de nos clients) vivent l'expérience la plus fluide possible. Car au final, le succès de votre entreprise dépend de votre produit. (Et le nôtre dépend du vôtre!)"
   },
   "contact": {
     "contact": "Nous contacter",
@@ -98,7 +98,7 @@
     }
   },
   "seo": {
-    "description": "Le meilleur studio de création numérique au monde!",
+    "description": "Des logiciels ennuyants pour des gens passionnants",
     "keywords": "studio web, créative, créatif, site internet"
   }
 }

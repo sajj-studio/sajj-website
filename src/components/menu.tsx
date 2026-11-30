@@ -91,7 +91,7 @@ const Container = styled(({ isOpen, ...props }) => <ul {...props} />)<{
 
     ${theme.media.desktop} {
       flex-direction: row;
-      align-items: flex-start;
+      align-items: baseline;
       transform: none;
       background: none;
       backdrop-filter: none;

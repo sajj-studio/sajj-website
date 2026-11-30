@@ -37,15 +37,8 @@ export const LanguageSwitcher: FC<LanguageSwitcherProps> = ({
 }
 
 const LanguageLink = styled(Link)`
-  ${({ theme }) => css`
-    display: flex;
-    flex-direction: column;
-
-    ${theme.media.desktop} {
-      position: relative;
-      top: 0.75rem;
-    }
-  `}
+  display: flex;
+  flex-direction: column;
 `
 
 interface ColorProps {

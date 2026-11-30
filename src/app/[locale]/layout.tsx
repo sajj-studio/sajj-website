@@ -1,6 +1,11 @@
 import { ReactNode } from 'react'
+import { Metadata } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages, setRequestLocale } from 'next-intl/server'
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/i18n/routing'
 import StyledComponentsRegistry from '@/components/registry'
@@ -13,6 +18,16 @@ export function generateStaticParams(): { locale: string }[] {
 interface LocaleLayoutProps {
   children: ReactNode
   params: Promise<{ locale: string }>
+}
+
+export async function generateMetadata({
+  params,
+}: Omit<LocaleLayoutProps, 'children'>): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'common' })
+  return {
+    title: { template: `%s | ${t('title')}`, default: t('title') },
+  }
 }
 
 export default async function LocaleLayout({

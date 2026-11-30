@@ -99,6 +99,9 @@
   },
   "seo": {
     "description": "Des logiciels ennuyants pour des gens passionnants",
-    "keywords": "studio web, créative, créatif, site internet"
+    "keywords": "studio web, créative, créatif, site internet",
+    "quizTitle": "Questionnaire",
+    "quizFormTitle": "Parlez-nous de vous",
+    "notFoundTitle": "Page introuvable"
   }
 }

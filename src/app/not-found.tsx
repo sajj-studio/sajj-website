@@ -14,6 +14,7 @@ export default function NotFound(): JSX.Element {
       <NextIntlClientProvider locale="en" messages={enMessages}>
         <Providers>
           <Layout headerVariant="gray">
+            <title>{`${enMessages.seo.notFoundTitle} | ${enMessages.common.title}`}</title>
             <Container>
               <Typography variant="title" color="black">
                 404: Not Found

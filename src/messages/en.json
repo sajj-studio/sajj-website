@@ -99,6 +99,9 @@
   },
   "seo": {
     "description": "Boring software for exciting people",
-    "keywords": "web studio, creative, website"
+    "keywords": "web studio, creative, website",
+    "quizTitle": "Quiz",
+    "quizFormTitle": "Tell us about you",
+    "notFoundTitle": "Page not found"
   }
 }

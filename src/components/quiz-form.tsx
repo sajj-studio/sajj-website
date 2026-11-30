@@ -1,5 +1,5 @@
 'use client'
-import { FC, SubmitEvent, useCallback, useState } from 'react'
+import { FC, SubmitEvent, useCallback, useEffect, useState } from 'react'
 import { useSpring, animated } from '@react-spring/web'
 import styled from 'styled-components'
 import { useLocale, useTranslations } from 'next-intl'
@@ -16,8 +16,21 @@ type Props = {
 
 export const QuizForm: FC<Props> = ({ selectedService, answers }) => {
   const t = useTranslations('quiz.form')
+  const tSeo = useTranslations('seo')
+  const tCommon = useTranslations('common')
   const locale = useLocale()
   const [state, setState] = useState<'progress' | 'success' | 'error'>()
+
+  // The form is a step inside /quiz, not its own route, so it has no
+  // metadata of its own. Retitle the document while it is shown.
+  const documentTitle = `${tSeo('quizFormTitle')} | ${tCommon('title')}`
+  useEffect(() => {
+    const previousTitle = document.title
+    document.title = documentTitle
+    return () => {
+      document.title = previousTitle
+    }
+  }, [documentTitle])
 
   // Slide in from below on mount
   const spring = useSpring({

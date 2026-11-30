@@ -16,7 +16,6 @@ export async function generateMetadata({
   setRequestLocale(locale)
   const t = await getTranslations({ locale, namespace: 'seo' })
   return {
-    title: { template: '%s | SAJJ Studio', default: 'SAJJ Studio' },
     description: t('description'),
     keywords: t('keywords')
       .split(',')

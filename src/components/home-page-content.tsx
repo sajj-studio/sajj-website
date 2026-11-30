@@ -1,5 +1,5 @@
 'use client'
-import Image from 'next/image'
+import Image, { StaticImageData } from 'next/image'
 import styled, { css } from 'styled-components'
 import { HelloContactSection } from './hello-contact'
 import { FunkyBorder, funkyBorderStyle } from './funky-border'
@@ -13,7 +13,7 @@ export function HomePageContent(): ReactNode {
     <>
       <HelloContactSection />
 
-      <ImageContainer img={montrealSkyline.src}>
+      <ImageContainer img={montrealSkyline}>
         <div id="about-us" />
         <div>
           <HiddenImage src={montrealSkyline} alt="" />
@@ -53,7 +53,7 @@ const DesktopOnly = styled.div`
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const ImageContainer = styled(({ img, ...props }) => <section {...props} />)<{
-  img: string
+  img: StaticImageData
 }>`
   ${({ img, theme }) => css`
     ${funkyBorderStyle('top')};
@@ -61,20 +61,36 @@ const ImageContainer = styled(({ img, ...props }) => <section {...props} />)<{
     position: relative;
     background:
       linear-gradient(180deg, rgba(100, 26, 255, 0) 33.85%, #641aff 100%),
-      url(${img});
+      url(${img.src});
     background-position-y: center;
     background-repeat: no-repeat;
 
     ${theme.media.desktop} {
-      background:
+      background-color: #641aff;
+      background-image:
         linear-gradient(
           90deg,
           rgba(100, 26, 255, 1) 0%,
           rgba(100, 26, 255, 1) 30%,
           rgba(99, 24, 255, 0) 100%
         ),
-        url(${img});
-      background-position-y: center;
+        linear-gradient(
+          90deg,
+          rgba(100, 26, 255, 1) 0%,
+          rgba(99, 24, 255, 0) 60%
+        ),
+        url(${img.src});
+      /* The second gradient is sized and placed exactly like the image so it
+         always hides the image's left edge, however wide the screen is. */
+      background-size:
+        100% 100%,
+        ${img.width}px ${img.height}px,
+        ${img.width}px ${img.height}px;
+      background-position:
+        0 0,
+        right center,
+        right center;
+      background-repeat: no-repeat;
     }
   `}
 `

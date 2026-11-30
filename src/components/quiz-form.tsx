@@ -1,5 +1,12 @@
 'use client'
-import { FC, SubmitEvent, useCallback, useEffect, useState } from 'react'
+import {
+  FC,
+  SubmitEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 import { useSpring, animated } from '@react-spring/web'
 import styled from 'styled-components'
 import { useLocale, useTranslations } from 'next-intl'
@@ -20,6 +27,13 @@ export const QuizForm: FC<Props> = ({ selectedService, answers }) => {
   const tCommon = useTranslations('common')
   const locale = useLocale()
   const [state, setState] = useState<'progress' | 'success' | 'error'>()
+  const successRef = useRef<HTMLDivElement>(null)
+
+  // Move focus to the confirmation so keyboard and screen reader users
+  // know the form went through once it disappears.
+  useEffect(() => {
+    if (state === 'success') successRef.current?.focus()
+  }, [state])
 
   // The form is a step inside /quiz, not its own route, so it has no
   // metadata of its own. Retitle the document while it is shown.
@@ -41,8 +55,9 @@ export const QuizForm: FC<Props> = ({ selectedService, answers }) => {
 
   const handleSubmit = useCallback(
     async (event: SubmitEvent<HTMLFormElement>) => {
-      setState('progress')
       event.preventDefault()
+      if (state === 'progress') return
+      setState('progress')
       const formData = new FormData(event.target as HTMLFormElement)
       try {
         const res = await fetch('/api/quiz', {
@@ -63,8 +78,23 @@ export const QuizForm: FC<Props> = ({ selectedService, answers }) => {
         setState('error')
       }
     },
-    [selectedService, answers, locale],
+    [state, selectedService, answers, locale],
   )
+
+  if (state === 'success') {
+    return (
+      <FormWrapper style={spring}>
+        <SuccessMessage ref={successRef} tabIndex={-1} role="status">
+          <Typography variant="title" color="blue">
+            {t('successTitle')}
+          </Typography>
+          <Typography variant="body" color="blue">
+            {t('successBody')}
+          </Typography>
+        </SuccessMessage>
+      </FormWrapper>
+    )
+  }
 
   return (
     <FormWrapper style={spring}>
@@ -94,9 +124,20 @@ export const QuizForm: FC<Props> = ({ selectedService, answers }) => {
         />
         <SubmitRow>
           {/* @ts-ignore */}
-          <Button as="button" type="submit" state={state}>
+          <Button
+            as="button"
+            type="submit"
+            state={state}
+            disabled={state === 'progress'}
+            aria-busy={state === 'progress'}
+          >
             {t('send')}
           </Button>
+          {state === 'error' && (
+            <ErrorMessage variant="body" color="red" role="alert">
+              {t('error')}
+            </ErrorMessage>
+          )}
         </SubmitRow>
       </Form>
     </FormWrapper>
@@ -119,4 +160,15 @@ const Form = styled.form`
 const SubmitRow = styled.div`
   text-align: center;
   margin-top: 1rem;
+`
+
+const SuccessMessage = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  outline: none;
+`
+
+const ErrorMessage = styled(Typography)`
+  margin-top: 1.5rem;
 `

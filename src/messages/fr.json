@@ -94,7 +94,10 @@
       "emailLabel": "Email",
       "companyLabel": "Nom de l'entreprise ou du projet",
       "commentsLabel": "Commentaires supplémentaires",
-      "send": "Envoyer"
+      "send": "Envoyer",
+      "successTitle": "Merci!",
+      "successBody": "Nous avons bien reçu vos réponses et vous recontacterons sous peu.",
+      "error": "Une erreur s'est produite et votre message n'a pas été envoyé. Veuillez réessayer."
     }
   },
   "seo": {
